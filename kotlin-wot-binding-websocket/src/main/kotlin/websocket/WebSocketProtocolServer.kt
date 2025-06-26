@@ -179,14 +179,14 @@ fun Application.setupRoutingWithWebSockets(servient: Servient) {
             enable(SerializationFeature.INDENT_OUTPUT)
             configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
         }
-    }
+    }/*
     install(MicrometerMetrics) {
         meterBinders = listOf(
             JvmMemoryMetrics(),
             JvmGcMetrics(),
             ProcessorMetrics()
         )
-    }
+    }*/
     install(WebSockets) {
         contentConverter = JacksonWebsocketContentConverter(JsonMapper.instance)
     }
