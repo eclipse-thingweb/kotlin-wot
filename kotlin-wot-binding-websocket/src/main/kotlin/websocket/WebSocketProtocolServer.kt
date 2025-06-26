@@ -35,9 +35,6 @@ import io.ktor.server.routing.*
 import io.ktor.server.websocket.*
 import io.ktor.util.reflect.*
 import io.ktor.websocket.*
-import io.micrometer.core.instrument.binder.jvm.JvmGcMetrics
-import io.micrometer.core.instrument.binder.jvm.JvmMemoryMetrics
-import io.micrometer.core.instrument.binder.system.ProcessorMetrics
 import io.opentelemetry.api.trace.Span
 import io.opentelemetry.api.trace.SpanKind
 import io.opentelemetry.instrumentation.annotations.SpanAttribute
@@ -180,6 +177,7 @@ fun Application.setupRoutingWithWebSockets(servient: Servient) {
             configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
         }
     }
+    /*
     install(MicrometerMetrics) {
         meterBinders = listOf(
             JvmMemoryMetrics(),
@@ -187,6 +185,7 @@ fun Application.setupRoutingWithWebSockets(servient: Servient) {
             ProcessorMetrics()
         )
     }
+    }*/
     install(WebSockets) {
         contentConverter = JacksonWebsocketContentConverter(JsonMapper.instance)
     }
